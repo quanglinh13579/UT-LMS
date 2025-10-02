@@ -7,16 +7,8 @@ import { courses } from "../data/courses";
 import { useLmsContext } from "../context/LmsContext";
 
 function Course() {
-  const {
-    query,
-    favorites,
-    toggleFavorite,
-    setSelectedItem
-  } = useLmsContext();
+  const {query,} = useLmsContext();
 
-
-
-  // luôn đảm bảo query là string
   const search = String(query).toLowerCase();
 
   const filteredCourses = courses.filter((course) => {
@@ -43,12 +35,7 @@ function Course() {
           {filteredCourses.length > 0 ? (
             filteredCourses.map((course) => (
               <SwiperSlide key={course.id}>
-                <CourseCard
-                  {...course}
-                  onClick={() => setSelectedItem(course)}
-                  isFavorite={favorites[`course-${course.id}`]} 
-                  toggleFavorite={() => toggleFavorite(course.id, "course")}
-                />
+                <CourseCard{...course}/>
               </SwiperSlide>
             ))
           ) : (

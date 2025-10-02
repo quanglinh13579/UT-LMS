@@ -1,8 +1,12 @@
-import { useState, useEffect } from "react";
+import { useLmsContext }from "../context/LmsContext";
 
-function CourseCard({ id, title, description, author, image, date, time, onClick, isFavorite, toggleFavorite }) {
+function CourseCard({ id, title, description, author, image, date, time}) {
+  const { favorites, toggleFavorite, setSelectedItem } = useLmsContext();
+  const isFavorite = favorites['course-${id}'];
+
   return (
-    <div className={`course-card ${isFavorite ? "liked" : ""}`} onClick={onClick}>
+    <div className={`course-card ${isFavorite ? "liked" : ""}`} 
+    onClick={() => setSelectedItem({ id, title, description, author, image, time})}>
       <div className="course-image">
         <img src={image} alt={title} />
       </div>
@@ -20,9 +24,8 @@ function CourseCard({ id, title, description, author, image, date, time, onClick
         <span className="date">{date}</span>
       </div>
       </div>
-      {/* NĂºt like cĂ³ stopPropagation Ä‘á»ƒ khĂ´ng má»Ÿ modal khi áº¥n :3 */}
       <button
-        onClick={(e) => {e.stopPropagation(); toggleFavorite();}}
+        onClick={(e) => {e.stopPropagation(); toggleFavorite(id, "course");}}
         className={isFavorite ? "liked" : ""}
         aria-label={isFavorite ? "Unlike" : "Like"}>
         {isFavorite ? "❤️" : "♡"}
