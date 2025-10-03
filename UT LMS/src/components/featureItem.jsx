@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 function FeatureItem({ icon, number, title, subtitle, description }) {
   

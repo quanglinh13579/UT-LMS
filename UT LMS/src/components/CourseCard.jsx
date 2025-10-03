@@ -1,12 +1,14 @@
+
+import React, {memo} from "react";
 import { useLmsContext }from "../context/LmsContext";
 
-function CourseCard({ id, title, description, author, image, date, time}) {
-  const { favorites, toggleFavorite, setSelectedItem } = useLmsContext();
-  const isFavorite = favorites['course-${id}'];
+function CourseCard({ id, title, description, author, image, date, time, onSelect, toggleFavorite}) {
+  const { favorites } = useLmsContext();
+  const isFavorite = favorites[`course-${id}`];
 
   return (
     <div className={`course-card ${isFavorite ? "liked" : ""}`} 
-    onClick={() => setSelectedItem({ id, title, description, author, image, time})}>
+    onClick={() => onSelect(id)}>
       <div className="course-image">
         <img src={image} alt={title} />
       </div>
@@ -25,7 +27,7 @@ function CourseCard({ id, title, description, author, image, date, time}) {
       </div>
       </div>
       <button
-        onClick={(e) => {e.stopPropagation(); toggleFavorite(id, "course");}}
+        onClick={(e) => {e.stopPropagation(); toggleFavorite(id);}}
         className={isFavorite ? "liked" : ""}
         aria-label={isFavorite ? "Unlike" : "Like"}>
         {isFavorite ? "❤️" : "♡"}
@@ -35,5 +37,5 @@ function CourseCard({ id, title, description, author, image, date, time}) {
   );
 }
 
-export default CourseCard;
+export default memo(CourseCard);
 
