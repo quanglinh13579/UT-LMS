@@ -6,24 +6,11 @@ import { Swiper, SwiperSlide } from "swiper/react";
   import { courses } from "../data/courses";
   import { useLmsContext } from "../context/LmsContext";
   import { useCallback } from "react";
+  import { useSearch } from "../hooks/useSearch";
 
   function Course() {
-    const {query, toggleFavorite, setSelectedItem} = useLmsContext();
-
-    const search = String(query).toLowerCase();
-
-    const filteredCourses = courses.filter((course) => {
-      const title = String(course?.title || "").toLowerCase();
-      const description = String(course?.description || "").toLowerCase();
-      const author = String(course?.author || "").toLowerCase();
-
-      return (
-        title.includes(search) ||
-        description.includes(search) ||
-        author.includes(search)
-      );
-    });
-
+    const { query, toggleFavorite, setSelectedItem} = useLmsContext();
+    const filteredCourses = useSearch(query, courses);
     const handleSelect = useCallback(
       (courseId) => {
         const course = courses.find((c) => c.id === courseId);
