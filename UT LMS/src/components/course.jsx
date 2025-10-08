@@ -23,7 +23,7 @@ function Course() {
     },
     [toggleFavorite]
   );
-
+// Kiểm tra xem người dùng có đang tìm kiếm (query không rỗng)
   const isSearching = query.trim() !== '';
   const hasNoResults = isSearching && filteredCourses.length === 0;
 
