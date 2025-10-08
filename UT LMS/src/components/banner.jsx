@@ -33,12 +33,12 @@ function Banner() {
             <input
               type="text"
               className="banner-input"
-              placeholder="コース、講師、団体を検索…"
+              placeholder="コース、講師を検索"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
             />
+            </form>
             <button className="button button--primary input-search ">検索</button>
-          </form>
         </div>
       </div>
       <div className="banner-image">

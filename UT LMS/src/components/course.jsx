@@ -1,57 +1,55 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-  import { Pagination } from "swiper/modules";
-  import "swiper/css";
-  import "swiper/css/pagination";
-  import CourseCard from "./CourseCard";
-  import { courses } from "../data/courses";
-  import { useLmsContext } from "../context/LmsContext";
-  import { useCallback } from "react";
-  import { useSearch } from "../hooks/useSearch";
+import React, { useCallback } from "react";
+import CourseCard from "./CourseCard";
+import { courses } from "../data/courses";
+import { useLmsContext } from "../context/LmsContext";
+import { useSearch } from "../hooks/useSearch.js";
 
-  function Course() {
-    const { query, toggleFavorite, setSelectedItem} = useLmsContext();
-    const filteredCourses = useSearch(query, courses);
-    const handleSelect = useCallback(
-      (courseId) => {
-        const course = courses.find((c) => c.id === courseId);
-        if (course) {
-          setSelectedItem(course);
-        }
-      },
-      [setSelectedItem] 
-    );
+function Course() {
+  const { query, toggleFavorite, setSelectedItem } = useLmsContext();
+  const filteredCourses = useSearch(query, courses);
+  const handleSelect = useCallback(
+    (courseId) => {
+      const course = courses.find((c) => c.id === courseId);
+      if (course) {
+        setSelectedItem(course);
+      }
+    },
+    [setSelectedItem]
+  );
 
-    const handletoggleFavorite = useCallback(
-      (courseId) => {
-        toggleFavorite(courseId, "course");
-      },
-      [toggleFavorite]
-    );
+  const handletoggleFavorite = useCallback(
+    (courseId) => {
+      toggleFavorite(courseId, "course");
+    },
+    [toggleFavorite]
+  );
 
-    return (
-      <section className="course">
-        <div className="course-block">
-          <Swiper
-            modules={[Pagination]}
-            spaceBetween={20}
-            slidesPerView={3.5}
-            pagination={{ clickable: true }}
-          >
-            {filteredCourses.length > 0 ? (
-              filteredCourses.map((course) => (
-                <SwiperSlide key={course.id}>
-                  <CourseCard {...course}
-                  onSelect={handleSelect}
-                  toggleFavorite={handletoggleFavorite}/>
-                </SwiperSlide>
-              ))
-            ) : (
-              <p>Không tìm thấy khóa học</p>
-            )}
-          </Swiper>
-        </div>
-      </section>
-    );
-  }
+  const isSearching = query.trim() !== '';
+  const hasNoResults = isSearching && filteredCourses.length === 0;
 
-  export default Course;
+  return (
+    <section className="py-5 px-3">
+    <div className="container">
+    {hasNoResults ? (
+      <div className="text-center py-5 bg-white rounded border border-dashed border-secondary">
+      <h3 className="text-danger fw-bold">Không tìm thấy kết quả nào</h3>
+      <p className="text-muted mt-2">Rất tiếc, không có khóa học nào khớp với từ khóa: <strong>"{query}"</strong>.</p>
+      <p className="text-secondary mt-1">Vui lòng kiểm tra lại chính tả hoặc thử các từ khóa khác.</p></div>
+    ) : (
+    <div className="row g-3">
+    {filteredCourses.map((course) => (
+      <div key={course.id} className="col-6 col-md-4 col-lg-3">
+      <CourseCard
+      {...course}
+      onSelect={handleSelect}
+      toggleFavorite={handletoggleFavorite}/>
+    	</div>
+    ))}
+    </div>
+    )}
+    </div>
+    </section>
+  );
+}
+
+export default Course;
