@@ -48,6 +48,10 @@ ul {
   border-radius: 20px; 
   font-size: 16px;
   font-weight: 500;
+   white-space: nowrap;   /* Không cho text xuống dòng */
+  display: inline-flex;  /* Đảm bảo căn giữa ổn định */
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
   background-color: transparent;

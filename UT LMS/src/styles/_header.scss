@@ -21,6 +21,7 @@
   &-logo {
     display: inline-block;
     border-radius: 10px;
+     box-shadow:#1B3C6C29;
   }
   &-name {
     font-size: 24px;
@@ -34,6 +35,12 @@
   &-menu {
     display: flex;
     align-items: center;
+  }
+
+  .button--categories {
+    width: 96px;
+    height: 40px;
+      text-align: center;
   }
 
 
@@ -66,9 +73,12 @@
     gap: 24px;
     .button--primary {
       padding: 8px 44px;
+       box-shadow:#1B3C6C24;
+       
     }
     .button--ourline {
       padding: 8px 28px;
+       box-shadow:#A58D8D29;
     }
   }
   &-hamburger {

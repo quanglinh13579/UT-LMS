@@ -16,7 +16,7 @@ function CourseList() {
     const fetchCourses = async () => {
       try {
         setLoading(true);
-        const res = await fetch("http://localhost:3001/courses"); // đổi port cho đúng với json-server của bạn
+        const res = await fetch("http://localhost:3000/courses"); // đổi port cho đúng với json-server của bạn
         if (!res.ok) throw new Error("Không thể tải dữ liệu khóa học");
         const data = await res.json();
         setCourses(data);
