@@ -5,7 +5,7 @@
                 <div className="footers-block">
                     <div className="footers-box">
                         <a className="footers-logo">
-                            <img src="/image/logo.png" alt="" />
+                            <img src="/image/Logo.png" alt="" />
                         </a>
                         <ul className="footers-links">
                             <li className="footers-link-item">
@@ -59,7 +59,7 @@
                     <div className="footers-bottom">
                         <div className="footers-bottom-left">
                             <a className="footers-bottom-logo">
-                                <img src="/image/logo.png" alt="" />
+                                <img src="/image/Logo.png" alt="" />
                             </a>
                             <h3 className="footers-bottom-title">学習管理システムプラットフォームに関するすべての権利を留保します。</h3>
                         </div>
