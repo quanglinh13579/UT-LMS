@@ -125,8 +125,10 @@
   }
   
 }
-@media screen and (max-width: 583px) {
+@media screen and (max-width: 584px) {
   .footers {
+    display: flex;
+    width: 100%;
     height: auto;
     padding: 30px 20px;
     &-block {
@@ -147,6 +149,9 @@
       flex-direction: column;
       gap: 10px;
       font-size: 12px;
+      .footers-bottom-title{
+        font-size: 10px;
+      }
       &-title {
         font-size: 12px;
       }
@@ -161,4 +166,14 @@
   }
 
   
+}
+@media screen and (max-width: 470px) {
+    .footers-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      &-bottom-logo {
+        width: auto;
+      }
+    }
 }

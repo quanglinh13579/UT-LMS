@@ -36,12 +36,14 @@
 @media screen and (max-width: 624px ) {
     .footer {
         height: auto;
-        padding: 30px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         &-block {
             width: 100%;
         }
         &-title {
-            font-size: 20px;
+            font-size: 18px;
             line-height: 26px;
         }
         &-desc {
@@ -54,13 +56,15 @@
 @media screen and (max-width: 529px) {
     .footer {
         height: auto;
-        padding: 20px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         &-title {
-            font-size: 18px;
+            font-size: 14px;
             line-height: 20px;
         }
         &-desc {
-            font-size: 12px;
+            font-size: 10px;
             line-height: 16px;
         }
     }
