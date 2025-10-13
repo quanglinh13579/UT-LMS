@@ -1,92 +1,236 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="flex items-center justify-between w-full h-[88px] px-[24px] md:px-[72px] py-[24px] border-b border-[rgba(187,233,255,1)] bg-transparent relative">
-      <div className="flex items-center gap-[24px] md:gap-[48px]">
-        <div className="flex items-center text-center gap-[5px]">
-          <Link
-            to="/"className="inline-block rounded-[10px] shadow-[#1B3C6C29]"
-          >
+    <header
+      className="d-flex align-items-center justify-content-between w-100 border-bottom bg-[#EBF9FF] position-relative"
+      style={{
+        height: "88px",
+        padding: "24px 72px",
+      }}
+    >
+        <div className="d-flex align-items-center gap-4">
+          <div className="d-flex align-items-center text-center" style={{ gap: "5px" }}>
+            <Link
+              to="/"
+              className="d-inline-block rounded shadow-sm"
+              style={{ boxShadow: "0 0 1px #BBE9FF" }}
+            >
             <img
               src="/image/Logo.png"
               alt="Logo"
-              className="w-[40px] h-[40px]"
+              style={{ width: "40px", height: "40px" }}
             />
           </Link>
-          <div className="text-[20px] md:text-[24px] leading-[30px] font-bold tracking-[0px] mb-[5px] py-[5px]">
+          <div
+            className="fw-bold"
+            style={{
+              fontSize: "24px",
+              lineHeight: "30px",
+              letterSpacing: "0px",
+              padding: "5px",
+              marginBottom: "5px",
+            }}
+          >
             <span>UT</span> <span>LMS</span>
           </div>
         </div>
 
         <div
           className={`${
-            isOpen? "flex flex-col absolute top-[88px] left-0 w-full bg-white p-5 border-t border-[rgba(187,233,255,1)] z-50"
-              : "hidden md:flex"
-          } md:static md:flex-row md:bg-transparent md:border-none md:p-0 items-center`}
+            isOpen
+              ? "d-flex flex-column position-absolute top-100 start-0 w-100 bg-white p-3 border-top"
+              : "d-none d-md-flex"
+          } align-items-center justify-content-start`}
         >
-          <a href="#" className="w-[96px] h-[40px] flex items-center justify-center text-center rounded-full bg-[#BBE9FF] text-[#45B6EB] font-medium"
-          > ホーム
+          {/* Home Button */}
+          <a
+            href="#"
+            className="text-decoration-none fw-medium d-flex align-items-center justify-content-center text-center fw-bold"
+            style={{
+              width: "96px",
+              height: "40px",
+              borderRadius: "999px",
+              backgroundColor: "#BBE9FF",
+              color: "#45B6EB",
+              fontSize: "16px",
+            }}
+          >
+            ホーム
           </a>
 
-          <ul className="list-none flex md:flex-row flex-col gap-[20px] md:ml-[20px] mt-[10px] md:mt-0">
+          {/* Menu Items */}
+          <ul
+            className="list-unstyled d-flex flex-column flex-md-row"
+            style={{
+              gap: "20px",
+              marginTop: "10px",
+              marginLeft: "20px",
+            }}
+          >
             <li>
               <Link
-                to="/"className="no-underline text-[#343A40] font-medium text-[16px] hover:text-[rgba(69,182,235,1)] transition"
-              > コース検索
+                to="/"
+                className="text-decoration-none fw-medium "
+                style={{
+                  color: "#343A40",
+                  fontSize: "16px",
+                }}
+                onMouseOver={(e) => (e.currentTarget.style.color = "rgba(69,182,235,1)")}
+                onMouseOut={(e) => (e.currentTarget.style.color = "#343A40")}
+              >
+                コース検索
               </Link>
             </li>
             <li>
               <Link
-                to="/courses"className="no-underline text-[#343A40] font-medium text-[16px] hover:text-[rgba(69,182,235,1)] transition"
-              >  講師検索
+                to="/courses"
+                className="text-decoration-none fw-medium"
+                style={{
+                  color: "#343A40",
+                  fontSize: "16px",
+                }}
+                onMouseOver={(e) => (e.currentTarget.style.color = "rgba(69,182,235,1)")}
+                onMouseOut={(e) => (e.currentTarget.style.color = "#343A40")}
+              >
+                講師検索
               </Link>
             </li>
             <li>
-              <a href="#" className="no-underline text-[#343A40] font-medium text-[16px] hover:text-[rgba(69,182,235,1)] transition"
-              > フォーラム
+              <a
+                href="#"
+                className="text-decoration-none fw-medium"
+                style={{
+                  color: "#343A40",
+                  fontSize: "16px",
+                }}
+                onMouseOver={(e) => (e.currentTarget.style.color = "rgba(69,182,235,1)")}
+                onMouseOut={(e) => (e.currentTarget.style.color = "#343A40")}
+              >
+                フォーラム
               </a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="flex items-center gap-[12px] md:gap-[24px]">
-        <div className="flex items-center gap-[24px]">
-          <a href="#" className="w-[120px] h-[40px] flex items-center justify-center border border-[#DEE2E6] text-[#495057] rounded-[24px] shadow-[0_0_1px_#A58D8D29] text-[14px] md:text-[16px]"
-          > ログイン
-          </a>
+      <div className="d-flex align-items-center" style={{ gap: "24px" }}>
+
+        <div className="d-flex align-items-center" style={{ gap: "24px" }}>
           <a
-            href="#" className="w-[120px] h-[40px] flex items-center justify-center bg-[#45B6EB] text-white rounded-[24px] shadow-[0_0_1px_#1B3C6C24] hover:bg-[rgba(9,128,183,1)] transition text-[14px] md:text-[16px]"
+            href="#"
+            className="d-flex align-items-center justify-content-center text-decoration-none"
+          style={{
+  width: "120px",
+  height: "40px",
+  borderRadius: "24px",
+  border: "1px solid #DEE2E6",
+  color: "#495057",
+  fontSize: "16px",
+  backgroundColor: "#FFFFFF", 
+  boxShadow: "#A58D8D29",
+            }}
+          >
+            ログイン
+          </a>
+
+          <a
+            href="#"
+            className="d-flex align-items-center justify-content-center text-decoration-none text-white"
+            style={{
+              width: "120px",
+              height: "40px",
+              borderRadius: "24px",
+              backgroundColor: "#45B6EB",
+              fontSize: "16px",
+              boxShadow: "#1B3C6C24",
+            }}
+            onMouseOver={(e) =>
+              (e.currentTarget.style.backgroundColor = "rgba(9,128,183,1)")
+            }
+            onMouseOut={(e) =>
+              (e.currentTarget.style.backgroundColor = "#45B6EB")
+            }
           >
             登録
           </a>
         </div>
 
+        {/* Hamburger Menu */}
         <div
-          className="flex flex-col justify-between w-[24px] h-[18px] cursor-pointer md:hidden ml-[8px]"
+          className="d-flex flex-column justify-content-between d-md-none"
+          style={{
+            width: "24px",
+            height: "18px",
+            cursor: "pointer",
+            marginLeft: "8px",
+          }}
           onClick={() => setIsOpen(!isOpen)}
         >
           <span
-            className={`block h-[3px] w-full bg-[#333] rounded-[2px] transition-all ${
-              isOpen ? "rotate-45 translate-y-[7px]" : ""
-            }`}
+            className="d-block bg-dark rounded"
+            style={{
+              height: "3px",
+              width: "100%",
+              transition: "all 0.3s ease",
+              transform: isOpen ? "rotate(45deg) translateY(7px)" : "none",
+            }}
           ></span>
           <span
-            className={`block h-[3px] w-full bg-[#333] rounded-[2px] transition-all ${
-              isOpen ? "opacity-0" : ""
-            }`}
+            className="d-block bg-dark rounded"
+            style={{
+              height: "3px",
+              width: "100%",
+              opacity: isOpen ? 0 : 1,
+              transition: "all 0.3s ease",
+            }}
           ></span>
           <span
-            className={`block h-[3px] w-full bg-[#333] rounded-[2px] transition-all ${
-              isOpen ? "-rotate-45 -translate-y-[7px]" : ""
-            }`}
+            className="d-block bg-dark rounded"
+            style={{
+              height: "3px",
+              width: "100%",
+              transition: "all 0.3s ease",
+              transform: isOpen ? "rotate(-45deg) translateY(-7px)" : "none",
+            }}
           ></span>
         </div>
       </div>
+
+      <style>{`
+      @media screen and (max-width: 705px) {
+ .header {
+  &-menu {
+    display: none;
+    flex-direction: column;
+    position: relative;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    &.is-open {
+      display: flex;
+    }
+    &-item {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+  &-hamburger {
+    display: flex;
+    .button {
+      font-size: 10px;
+      width: 90px;
+      height: 30px;
+  }
+ }
+}
+      `}</style>
     </header>
   );
 }

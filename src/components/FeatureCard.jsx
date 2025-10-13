@@ -1,23 +1,37 @@
+import React from "react";
+
 function FeatureCard({ icon, number, subtitle, description }) {
   return (
     <div
-      className="bg-white flex flex-col gap-[12px] transition-transform duration-200 ease-in-out hover:-translate-y-[5px] w-[calc(25%-36px)]
-        max-[1024px]:w-[calc(50%-20px)]
-        max-[636px]:w-full max-[636px]:max-w-[320px] mx-auto"
+      className="card border-0 shadow-sm text-center p-4 mx-auto mb-4"
+      style={{
+        width: "calc(25% - 36px)",
+        borderRadius: "20px",
+        transition: "transform 0.2s ease-in-out",
+      }}
+      onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
+      onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
     >
-      <div className="w-[80px] h-[80px]">
+      <div
+        className="mx-auto mb-3 d-flex align-items-center justify-content-center"
+        style={{ width: "80px", height: "80px" }}
+      >
         <img
           src={icon}
           alt={subtitle}
-          className="w-full h-full rounded-[20px] object-cover"
+          className="rounded-4 img-fluid"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            borderRadius: "20px",
+          }}
         />
       </div>
 
-      <h3 className="text-[24px] leading-[30px] text-[#333] font-[700]">{number}</h3>
-      <p className="text-[24px] leading-[30px] font-[700]">{subtitle}</p>
-      <span className="text-[14px] leading-[22px] font-[400] text-[rgba(108,117,125,1)] block">
-        {description}
-      </span>
+      <h3 className="fw-bold text-dark fs-4 mb-1">{number}</h3>
+      <p className="fw-bold fs-4 mb-1">{subtitle}</p>
+      <span className="text-secondary fs-6">{description}</span>
     </div>
   );
 }

@@ -1,38 +1,96 @@
-function Newsletter() {
+import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+export default function Newsletter() {
   return (
-    <section className="w-full bg-white flex items-center justify-center h-[164px] px-4 md:px-8">
-      <div className="w-full max-w-[1346px] flex justify-between items-center gap-5 flex-col md:flex-row">
-        <div className="flex flex-col gap-2 text-center md:text-left">
-          <h2 className="text-[24px] md:text-[20px] lg:text-[24px] font-bold leading-[30px] text-[rgba(1,78,114,1)] font-['Noto_Sans_JP','sans-serif']">
+    <section
+      className="d-flex align-items-center justify-content-center w-100"
+      style={{
+        backgroundColor: "#FFFFFF",
+        height: "164px",
+        padding: "0 32px",
+      }}
+    >
+      <div
+        className="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3"
+        style={{ maxWidth: "1346px" }}
+      >
+        {/* LEFT TEXT */}
+        <div className="text-center text-md-start">
+          <h2
+            style={{
+              fontSize: "24px",
+              fontWeight: 700,
+              lineHeight: "30px",
+              color: "rgba(1,78,114,1)",
+              fontFamily: "'Noto Sans JP', sans-serif",
+            }}
+          >
             本日ご参加ください
           </h2>
-          <p className="text-[14px] md:text-[13px] lg:text-[14px] font-medium leading-[22px] text-[rgba(73,80,87,1)] font-['Noto_Sans_JP','sans-serif']">
+          <p
+            style={{
+              fontSize: "14px",
+              fontWeight: 500,
+              lineHeight: "22px",
+              color: "rgba(73,80,87,1)",
+              marginBottom: 0,
+              fontFamily: "'Noto Sans JP', sans-serif",
+            }}
+          >
             お得な情報や特別なオファーをメールでお届けします。
           </p>
         </div>
 
-        <div
-          className="flex items-center justify-between w-full md:w-[577px] max-w-[577px] h-[68px] md:h-[68px] rounded-[50px] border border-[rgba(222,226,230,1)] shadow-[0_2px_6px_rgba(27,60,108,0.16)] px-[10px] gap-[10px]
-            sm:max-w-[500px] sm:h-[56px]
-            xs:max-w-[300px]"
+        {/* RIGHT FORM */}
+        <form
+          className="d-flex align-items-center justify-content-between border rounded-pill shadow-sm px-3"
+          style={{
+            width: "100%",
+            maxWidth: "577px",
+            height: "68px",
+            borderColor: "rgba(222,226,230,1)",
+            boxShadow: "0 2px 6px rgba(27,60,108,0.16)",
+            gap: "10px",
+          }}
         >
           <input
             type="email"
-            className="flex-1 border-none outline-none bg-transparent text-[16px] font-medium leading-[24px] text-[#6C757D] 
-              font-['Noto_Sans_JP','sans-serif']"
+            className="form-control border-0 shadow-none flex-grow-1"
+            style={{
+              backgroundColor: "transparent",
+              fontSize: "16px",
+              fontWeight: 500,
+              color: "#6C757D",
+              fontFamily: "'Noto Sans JP', sans-serif",
+            }}
             placeholder="メールアドレスを入力"
             required
           />
           <button
             type="submit"
-            className="bg-[#45B6EB] hover:bg-[rgba(9,128,183,1)] text-white text-[16px] font-medium h-[40px] w-[80px] rounded-[9999px] flex items-center justify-center transition sm:h-[44px] sm:w-[100px] sm:text-[18px]"
-          > 
-          join
+            className="btn text-white"
+            style={{
+              backgroundColor: "#45B6EB",
+              width: "80px",
+              height: "40px",
+              borderRadius: "9999px",
+              fontWeight: 500,
+              fontSize: "16px",
+              fontFamily: "'Noto Sans JP', sans-serif",
+              transition: "background-color 0.3s ease",
+            }}
+            onMouseOver={(e) =>
+              (e.currentTarget.style.backgroundColor = "rgba(9,128,183,1)")
+            }
+            onMouseOut={(e) =>
+              (e.currentTarget.style.backgroundColor = "#45B6EB")
+            }
+          >
+            Join
           </button>
-        </div>
+        </form>
       </div>
     </section>
   );
 }
-
-export default Newsletter;

@@ -1,50 +1,171 @@
 import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 export default function Banner() {
   return (
-    <section className="flex flex-wrap items-center justify-center px-[72px] py-[24px] mt-[50px] mb-[50px] bg-transparent
-      max-[1024px]:flex-col max-[1024px]:text-center
-      max-[683px]:px-[24px] max-[683px]:py-[16px]">
+    <section
+        className="d-flex flex-wrap align-items-center justify-content-center w-100"
+      style={{
+        backgroundColor: "#EBF9FF",
+        padding: "24px 72px 140px",
+        marginTop: "0", 
+        marginBottom: "50px",
+        width: "100vw",
+        position: "relative",
+        left: "50%",
+        right: "50%",
+        marginLeft: "-50vw", // ⚙️ đảm bảo full width thật sự (vượt container)
+        marginRight: "-50vw", 
+      }}
+    >
 
-      <div className="flex-1 max-[683px]:mb-[24px]">
-        <h2 className="text-[55px] font-[700] text-[rgba(9,128,183,1)] leading-[72px] mb-[48px]
-          max-[1024px]:text-[36px] max-[1024px]:leading-[44px]
-          max-[683px]:text-[34px] max-[683px]:leading-[40px] 
-          font-['Noto_Sans_JP','sans-serif']">
-          <span className="block">学びと教えることの</span>
-          <span className="block">喜び...</span>
+      <div
+        className="flex-grow-1"
+        style={{
+          flex: "1",
+          marginBottom: "0",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "55px",
+            fontWeight: 700,
+            color: "#0980B7",
+            lineHeight: "72px",
+            marginBottom: "48px",
+            fontFamily: "'Noto Sans JP', sans-serif",
+          }}
+          className="text-start text-lg-start text-md-center"
+        >
+          <span className="d-block">学びと教えることの</span>
+          <span className="d-block">喜び...</span>
         </h2>
 
-        <p className="text-[18px] leading-[26px] text-[rgba(52,58,64,1)]
-          mb-[48px] font-[500] tracking-[0px] align-middle
-          max-[683px]:text-[16px] max-[683px]:leading-[24px]
-          font-['Noto_Sans_JP','sans-serif']"
-         > UT LMSは、講師がビデオコース、ライブクラス、テキスト<br />コースを作成・公開して収益を得られるようにし、学生が最も <br />簡単な方法で学習できるよう支援する、充実した教育プラッ <br />トフォームです。
+        <p
+          style={{
+            fontSize: "18px",
+            lineHeight: "26px",
+            color: "#343A40",
+            marginBottom: "48px",
+            fontWeight: 500,
+            fontFamily: "'Noto Sans JP', sans-serif",
+          }}
+          className="text-lg-start text-md-center"
+        >
+          UT LMSは、講師がビデオコース、ライブクラス、テキスト
+          <br />
+          コースを作成・公開して収益を得られるようにし、学生が最も
+          <br />
+          簡単な方法で学習できるよう支援する、充実した教育プラット
+          <br />
+          フォームです。
         </p>
 
-        <div className="w-[505px] max-w-full h-[68px] flex items-center gap-4 bg-[rgba(255,255,255,1)] rounded-[50px] px-[16px] py-[12px] shadow-[0_2px_6px_rgba(27,60,108,0.16)] border border-[rgba(222,226,230,1)]
-          max-[683px]:w-full max-[683px]:h-[56px]"
-					>
+        <div
+          className="d-flex align-items-center shadow-sm bg-white border"
+          style={{
+            width: "505px",
+            maxWidth: "100%",
+            height: "68px",
+            borderRadius: "50px",
+            padding: "12px 16px",
+            gap: "1rem",
+          }}
+        >
           <input
             type="text"
             placeholder="コース、講師を検索"
-            className="flex-1 text-[16px] leading-[24px] font-[500] text-[rgba(108,117,125,1)] placeholder:text-[rgba(108,117,125,1)] border-none outline-none rounded-[60px] px-3
-            font-['Noto_Sans_JP','sans-serif']"
+            className="form-control border-0 shadow-none"
+            style={{
+              flex: "1",
+              fontSize: "16px",
+              lineHeight: "24px",
+              fontWeight: 500,
+              color: "#6C757D",
+              fontFamily: "'Noto Sans JP', sans-serif",
+              borderRadius: "60px",
+              paddingLeft: "12px",
+              paddingRight: "12px",
+            }}
           />
 
           <button
             type="submit"
-            className="flex items-center justify-center flex-none w-[80px] h-[44px] leading-none bg-[#45B6EB] text-white text-[18px] font-[500] rounded-[24px] shadow-[#A58D8D29] hover:bg-[rgba(9,128,183,1)] transition
-            font-['Noto_Sans_JP','sans-serif']"
-          > 検索
+            className="btn text-white border-0"
+            style={{
+              width: "80px",
+              height: "44px",
+              backgroundColor: "#45B6EB",
+              fontSize: "16px",
+              fontWeight: 500,
+              borderRadius: "24px",
+              fontFamily: "'Noto Sans JP', sans-serif",
+              boxShadow: "0 2px 6px rgba(165, 141, 141, 0.16)",
+              transition: "background-color 0.3s ease",
+            }}
+            onMouseOver={(e) =>
+              (e.currentTarget.style.backgroundColor = "rgba(9,128,183,1)")
+            }
+            onMouseOut={(e) =>
+              (e.currentTarget.style.backgroundColor = "#45B6EB")
+            }
+          >
+            検索
           </button>
         </div>
       </div>
+
+      {/* RIGHT SIDE */}
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ flex: "1" }}
+      >
         <img
           src="/image/Group 1000004723.png"
           alt="banner"
-          className="max-w-full block translate-x-[10px] -translate-y-[5px]"
+          className="img-fluid"
+          style={{
+            maxWidth: "100%",
+            display: "block",
+            transform: "translateX(10px) translateY(-5px)",
+          }}
         />
+      </div>
+
+      {/* RESPONSIVE - chỉ cần CSS media queries */}
+      <style>{`
+        @media (max-width: 1024px) {
+          section {
+            flex-direction: column !important;
+            text-align: center !important;
+          }
+          h2 {
+            font-size: 36px !important;
+            line-height: 44px !important;
+          }
+          p {
+            font-size: 18px !important;
+            line-height: 24px !important;
+          }
+        }
+        @media (max-width: 683px) {
+          section {
+            padding: 16px 24px !important;
+          }
+          h2 {
+            font-size: 34px !important;
+            line-height: 40px !important;
+          }
+          p {
+            font-size: 18px !important;
+            line-height: 24px !important;
+          }
+          .shadow-sm {
+            width: 100% !important;
+            height: 56px !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

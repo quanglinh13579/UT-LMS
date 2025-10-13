@@ -1,29 +1,61 @@
-function FeatureItem({ icon, number, subtitle, description }) {
+import React from "react";
+
+export default function FeatureItem({ icon, number, subtitle, description, bgColor }) {
   return (
-    <div
-      className="bg-white flex flex-col items-start text-left gap-[12px] transition-transform duration-200 ease-in-out hover:-translate-y-[5px] w-[calc(25%-36px)]
-        max-[1024px]:w-[calc(50%-20px)]
-        max-[636px]:w-full max-[636px]:max-w-[320px]"
-    >
-      <div className="w-[80px] h-[80px] rounded-[20px] overflow-hidden bg-[#E9FFF0] flex items-center justify-center">
+    <div className="d-flex flex-column align-items-start text-start px-3 w-100">
+      {/* Icon */}
+      <div
+        className="d-flex align-items-center justify-content-center mb-3"
+        style={{
+          width: "100px",
+          height: "100px",
+          borderRadius: "20px",
+          backgroundColor: bgColor || "#E9FFF0",
+        }}
+      >
         <img
           src={icon}
           alt={subtitle}
-          className="w-full h-full object-contain" 
+          style={{ width: "60px", height: "60px", objectFit: "contain" }}
         />
       </div>
 
-      <h3 className="text-[24px] leading-[30px] text-[#333] font-[700]">
+      {/* Number */}
+      <h3
+        className="fw-bold mb-2"
+        style={{
+          fontSize: "28px",
+          color: "#111827",
+          lineHeight: 1.2,
+        }}
+      >
         {number}
       </h3>
 
-      <p className="text-[24px] leading-[30px] font-[700]">{subtitle}</p>
+      {/* Subtitle */}
+      <h4
+        className="fw-bold mb-3"
+        style={{
+          fontSize: "20px",
+          color: "#111827",
+          lineHeight: 1.4,
+          fontFamily: "'Noto Sans JP', sans-serif",
+        }}
+      >
+        {subtitle}
+      </h4>
 
-      <span className="text-[14px] leading-[22px] font-[400] text-[rgba(108,117,125,1)] block">
+      {/* Description */}
+      <p
+        className="text-muted mb-0"
+        style={{
+          fontSize: "14px",
+          lineHeight: "1.7",
+          maxWidth: "260px",
+        }}
+      >
         {description}
-      </span>
+      </p>
     </div>
   );
 }
-
-export default FeatureItem;

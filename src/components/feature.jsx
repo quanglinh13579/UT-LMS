@@ -1,8 +1,10 @@
+import React from "react";
 import { features } from "../data/features";
 import FeatureItem from "./featureItem";
 import { useLmsContext } from "../context/LmsContext";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-function Feature() {
+export default function Feature() {
   const { query } = useLmsContext();
 
   const filteredFeatures = features.filter(
@@ -13,25 +15,28 @@ function Feature() {
 
   return (
     <section
-      className="flex items-center justify-center py-[72px] px-[168px] bg-white
-        max-[1024px]:px-[48px] max-[1024px]:py-[56px]
-        max-[636px]:py-[30px] max-[636px]:px-[16px]"
+      style={{
+        backgroundColor: "#FFFFFF",
+        paddingTop: "72px",
+        paddingBottom: "72px",
+      }}
     >
-      <div
-        className="flex flex-wrap justify-between w-full gap-y-[48px] gap-x-[48px]
-          max-[1024px]:gap-x-[32px] max-[1024px]:gap-y-[40px]
-          max-[636px]:flex-col max-[636px]:gap-y-[24px]"
-      >
-        {filteredFeatures.length > 0 ? (
-          filteredFeatures.map((item) => (
-            <FeatureItem key={item.id} {...item} />
-          ))
-        ) : (
-          <p className="text-center text-gray-500 w-full">Không tìm thấy</p>
-        )}
+      <div className="container">
+        <div className="row gy-5">
+          {filteredFeatures.length > 0 ? (
+            filteredFeatures.map((item) => (
+              <div
+                key={item.id}
+                className="col-12 col-md-6 col-lg-3 d-flex justify-content-start"
+              >
+                <FeatureItem {...item} />
+              </div>
+            ))
+          ) : (
+            <p className="text-center text-muted w-100">Không tìm thấy</p>
+          )}
+        </div>
       </div>
     </section>
   );
 }
-
-export default Feature;
